@@ -1,0 +1,47 @@
+name: Extract Matthew Linux Cloud ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="matthew-linux-cloud-codespaces.zip"
+          test -f "$archive" || { echo "Could not find $archive in the repository root."; exit 1; }
+          temp_dir="$(mktemp -d)"
+          unzip -q "$archive" -d "$temp_dir"
+          source_dir="$temp_dir/matthew-linux-cloud-codespaces"
+          if [ ! -d "$source_dir" ]; then
+            source_dir="$(find "$temp_dir" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          fi
+          test -n "$source_dir" && test -d "$source_dir" || { echo "Could not locate the extracted project folder."; exit 1; }
+          test -f "$source_dir/.devcontainer/devcontainer.json" || { echo "The ZIP does not contain .devcontainer/devcontainer.json."; find "$temp_dir" -maxdepth 3 -type f; exit 1; }
+          cp -a "$source_dir/." .
+          rm -rf "$temp_dir"
+          echo "Project files extracted successfully."
+          find .devcontainer scripts -maxdepth 2 -type f -print
+
+      - name: Commit extracted project
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .devcontainer scripts assets README.md .gitignore
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Extract Matthew Linux Cloud Codespaces project"
+            git push
+          fi
