@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install the actual Chromium browser binary rather than Ubuntu's Snap wrapper.
-RUN npm install -g playwright && \
+RUN npm install -g playwright@1.55.1 && \
     mkdir -p /opt/ms-playwright && \
     PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright playwright install --with-deps chromium && \
     CHROME_BIN="$(find /opt/ms-playwright -type f -name chrome -perm -111 | head -n 1)" && \
