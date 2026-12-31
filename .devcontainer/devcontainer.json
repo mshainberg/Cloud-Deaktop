@@ -13,6 +13,7 @@
       "visibility": "private"
     }
   },
+  "postStartCommand": "bash -lc 'mkdir -p /tmp/matthew-session && chmod 700 /tmp/matthew-session && if [ ! -f /tmp/matthew-supervisord.pid ] || ! kill -0 \"$(cat /tmp/matthew-supervisord.pid)\" 2>/dev/null; then rm -f /tmp/matthew-supervisord.pid; nohup /usr/bin/supervisord -c /etc/supervisor/conf.d/matthew.conf >/tmp/matthew-supervisord-launch.log 2>&1 </dev/null & fi'",
   "remoteUser": "vscode",
   "containerEnv": {
     "DISPLAY": ":1"
