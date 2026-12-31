@@ -12,7 +12,7 @@
       "visibility": "private"
     }
   },
-  "postStartCommand": "bash /workspaces/${localWorkspaceFolderBasename}/scripts/reset-session.sh",
+  "postStartCommand": "bash -c 'bash /workspaces/${localWorkspaceFolderBasename}/scripts/reset-session.sh && nohup /usr/bin/supervisord -c /etc/supervisor/conf.d/matthew.conf >/tmp/matthew-supervisord-launch.log 2>&1 &'",
   "remoteUser": "vscode",
   "containerEnv": {
     "DISPLAY": ":1"
