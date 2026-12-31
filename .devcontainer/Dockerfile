@@ -26,4 +26,4 @@ COPY .devcontainer/supervisord.conf /etc/supervisor/conf.d/matthew.conf
 RUN chmod +x /opt/matthew/scripts/*.sh && chown -R vscode:vscode /opt/matthew
 USER vscode
 ENV DISPLAY=:1
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/matthew.conf"]
+CMD ["/bin/bash", "-lc", "/opt/matthew/scripts/reset-session.sh && exec /usr/bin/supervisord -c /etc/supervisor/conf.d/matthew.conf"]
