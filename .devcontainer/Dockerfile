@@ -25,7 +25,8 @@ RUN npm install -g playwright@1.55.1 && \
     update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/local/bin/matthew-chromium 200 && \
     update-alternatives --set gnome-www-browser /usr/local/bin/matthew-chromium && \
     printf '[Desktop Entry]\\nName=Chromium Web Browser\\nComment=Browse the web\\nExec=/usr/local/bin/matthew-chromium %%U\\nIcon=web-browser\\nTerminal=false\\nType=Application\\nCategories=Network;WebBrowser;\\nStartupNotify=true\\n' > /usr/share/applications/matthew-chromium.desktop && \
-    printf '[Desktop Entry]\\nName=Chromium\\nX-XFCE-Category=WebBrowser\\nX-XFCE-Commands=/usr/local/bin/matthew-chromium\\nX-XFCE-CommandsWithParameter=/usr/local/bin/matthew-chromium %s\\n' > /usr/share/xfce4/helpers/chromium.desktop && \
+    mkdir -p /usr/share/xfce4/helpers && \\
+    printf '[Desktop Entry]\\nName=Chromium\\nX-XFCE-Category=WebBrowser\\nX-XFCE-Commands=/usr/local/bin/matthew-chromium\\nX-XFCE-CommandsWithParameter=/usr/local/bin/matthew-chromium %%s\\n' > /usr/share/xfce4/helpers/chromium.desktop && \
     printf 'WebBrowser=chromium\\n' > /etc/xdg/xfce4/helpers.rc && \
     printf '[Desktop Entry]\\nName=Matthew Linux Cloud Apps\\nComment=Browse installed applications\\nExec=xfce4-appfinder\\nIcon=applications-other\\nTerminal=false\\nType=Application\\nCategories=System;Utility;\\n' > /usr/share/applications/matthew-applications.desktop && \
     xdg-mime default matthew-chromium.desktop text/html && \
