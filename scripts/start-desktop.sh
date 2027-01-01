@@ -70,6 +70,14 @@ EOF
     make_shortcut impress "LibreOffice Impress" "libreoffice --impress" libreoffice-impress
     make_shortcut apps "Applications" "xfce4-appfinder" applications-other
 
+    # Make launchers visible in the XFCE Applications menu as well as on the desktop.
+    xdg-mime default matthew-chromium.desktop text/html
+    xdg-mime default matthew-chromium.desktop x-scheme-handler/http
+    xdg-mime default matthew-chromium.desktop x-scheme-handler/https
+    mkdir -p "$HOME/.config/xfce4"
+    printf 'WebBrowser=chromium\\n' > "$HOME/.config/xfce4/helpers.rc"
+    update-desktop-database /usr/share/applications 2>/dev/null || true
+
     # Show Home and File System alongside the application shortcuts.
     xfconf-query -c xfce4-desktop -p /desktop-icons/style --create -t int -s 2 2>/dev/null || true
     xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-home --create -t bool -s true 2>/dev/null || true
