@@ -71,7 +71,7 @@ export default {
         if (info.state !== "Available") return Response.json({ state: info.state, ready: false }, { headers: { "Cache-Control": "no-store" } });
         const origin = new URL(env.DESKTOP_ORIGIN);
         const probe = await fetch(origin.toString(), { method: "GET", redirect: "manual" });
-        return Response.json({ state: info.state, ready: probe.status >= 200 && probe.status < 500 }, { headers: { "Cache-Control": "no-store" } });
+        return Response.json({ state: info.state, ready: probe.ok, portStatus: probe.status }, { headers: { "Cache-Control": "no-store" } });
       } catch (error) {
         return Response.json({ ready: false, error: error.message || "Still starting." }, { headers: { "Cache-Control": "no-store" } });
       }
