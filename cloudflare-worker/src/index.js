@@ -38,7 +38,11 @@ async function github(env, path, init = {}) {
     }
   });
   const body = await response.text();
-  if (!response.ok) throw new Error(`GitHub API ${response.status}: ${body.slice(0, 450)}`);
+  if (!response.ok) {
+    const error = new Error(`GitHub API ${response.status}: ${body.slice(0, 450)}`);
+    error.status = response.status;
+    throw error;
+  }
   return body ? JSON.parse(body) : {};
 }
 
@@ -50,7 +54,12 @@ async function getCodespace(env) {
 async function startCodespace(env) {
   const info = await getCodespace(env);
   if (info.state !== "Available") {
-    await github(env, `/user/codespaces/${encodeURIComponent(env.CODESPACE_NAME)}/start`, { method: "POST", body: "{}" });
+    try {
+      await github(env, `/user/codespaces/${encodeURIComponent(env.CODESPACE_NAME)}/start`, { method: "POST", body: "{}" });
+    } catch (error) {
+      // GitHub returns 409 when the Codespace became running between the GET and POST.
+      if (error.status !== 409) throw error;
+    }
   }
   return info;
 }
