@@ -43,6 +43,39 @@ dbus-run-session -- bash -lc '
         xfconf-query -c xfce4-desktop -p "$BASE/image-style" --create -t int -s 5 2>/dev/null || true
     done
 
+
+    # Configure desktop icons and application shortcuts on every fresh session.
+    DESKTOP_DIR="$HOME/Desktop"
+    mkdir -p "$DESKTOP_DIR"
+    make_shortcut() {
+        local file="$1" name="$2" command="$3" icon="$4"
+        cat > "$DESKTOP_DIR/$file.desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=$name
+Exec=$command
+Icon=$icon
+Terminal=false
+StartupNotify=true
+EOF
+        chmod +x "$DESKTOP_DIR/$file.desktop"
+    }
+    make_shortcut chromium "Chromium Web Browser" "/usr/local/bin/matthew-chromium %U" web-browser
+    make_shortcut terminal "Terminal" "xfce4-terminal" utilities-terminal
+    make_shortcut file-manager "File Manager" "thunar" system-file-manager
+    make_shortcut vlc "VLC Media Player" "vlc" vlc
+    make_shortcut writer "LibreOffice Writer" "libreoffice --writer" libreoffice-writer
+    make_shortcut calc "LibreOffice Calc" "libreoffice --calc" libreoffice-calc
+    make_shortcut impress "LibreOffice Impress" "libreoffice --impress" libreoffice-impress
+    make_shortcut apps "Applications" "xfce4-appfinder" applications-other
+
+    # Show Home and File System alongside the application shortcuts.
+    xfconf-query -c xfce4-desktop -p /desktop-icons/style --create -t int -s 2 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-home --create -t bool -s true 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-filesystem --create -t bool -s true 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-trash --create -t bool -s false 2>/dev/null || true
+
     xfdesktop --reload 2>/dev/null || true
     wait "$DESKTOP_PID"
 '
