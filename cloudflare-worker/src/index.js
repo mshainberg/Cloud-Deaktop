@@ -9,14 +9,21 @@ async function connect(){
  btn.disabled=true;btn.textContent='Starting desktop…';msg.textContent='Checking GitHub Codespaces and starting Linux if needed.';detail.textContent='Please keep this page open.';
  try{
   const r=await fetch('/api/start',{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not start Codespace');
-  const deadline=Date.now()+360000;
+  const deadline=Date.now()+900000;
+  let lastState='';
   while(Date.now()<deadline){
    const s=await fetch('/api/status',{cache:'no-store'});const state=await s.json();
    if(state.ready)break;
-   msg.textContent='Your Linux desktop is '+(state.state||'starting')+'.';detail.textContent='Waiting for XFCE and noVNC to become ready…';
-   await new Promise(resolve=>setTimeout(resolve,5000));
+   if(state.error)throw new Error(state.error);
+   if(state.state!==lastState){lastState=state.state||'starting';msg.textContent='Your Linux desktop is '+lastState+'.';}
+   detail.textContent=state.state==='ShuttingDown'?'Waiting for GitHub to finish shutting down before restarting…':'Waiting for XFCE and noVNC to become ready…';
+   if(state.state==='Shutdown'){
+    const startAgain=await fetch('/api/start',{method:'POST'});const started=await startAgain.json();
+    if(!startAgain.ok)throw new Error(started.error||'Could not start Codespace');
+   }
+   await new Promise(resolve=>setTimeout(resolve,8000));
   }
-  const check=await fetch('/api/status',{cache:'no-store'});const ready=await check.json();if(!ready.ready)throw new Error('Desktop did not become ready within 6 minutes. Try again.');
+  const check=await fetch('/api/status',{cache:'no-store'});const ready=await check.json();if(!ready.ready)throw new Error('Desktop is still not ready after 15 minutes. Current state: '+(ready.state||'unknown')+'.');
   msg.textContent='Desktop is ready. Connecting…';detail.textContent='Loading the XFCE desktop.';
   viewer.src='/vnc.html?autoconnect=true&resize=scale';
   document.getElementById('stage').style.display='block';document.getElementById('status').style.display='none';viewer.style.display='block';
@@ -53,11 +60,13 @@ async function getCodespace(env) {
 
 async function startCodespace(env) {
   const info = await getCodespace(env);
-  if (info.state !== "Available") {
+  // Only send the start request once GitHub reports the Codespace fully shut down.
+  // Calling start while it is ShuttingDown can return 409 and leave it in transition.
+  if (info.state === "Shutdown") {
     try {
       await github(env, `/user/codespaces/${encodeURIComponent(env.CODESPACE_NAME)}/start`, { method: "POST", body: "{}" });
     } catch (error) {
-      // GitHub returns 409 when the Codespace became running between the GET and POST.
+      // A concurrent request may have started it already.
       if (error.status !== 409) throw error;
     }
   }
