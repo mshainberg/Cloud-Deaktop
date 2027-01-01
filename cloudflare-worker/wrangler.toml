@@ -1,0 +1,8 @@
+name = "matthew-cloud-desktop"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[vars]
+CODESPACE_NAME = "humble-parakeet-69qqgx7q7q5gf4g7j"
+DESKTOP_ORIGIN = "https://SET-YOUR-CLOUDFLARE-TUNNEL-HOSTNAME-HERE"
