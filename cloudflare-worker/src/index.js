@@ -9,7 +9,15 @@ async function connect(){
  btn.disabled=true;btn.textContent='Starting desktop…';msg.textContent='Checking GitHub Codespaces and starting Linux if needed.';detail.textContent='Please keep this page open.';
  try{
   const r=await fetch('/api/start',{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not start Codespace');
-  msg.textContent='Desktop is running. Connecting to XFCE…';detail.textContent='The desktop may take a few extra seconds to appear.';
+  const deadline=Date.now()+360000;
+  while(Date.now()<deadline){
+   const s=await fetch('/api/status',{cache:'no-store'});const state=await s.json();
+   if(state.ready)break;
+   msg.textContent='Your Linux desktop is '+(state.state||'starting')+'.';detail.textContent='Waiting for XFCE and noVNC to become ready…';
+   await new Promise(resolve=>setTimeout(resolve,5000));
+  }
+  const check=await fetch('/api/status',{cache:'no-store'});const ready=await check.json();if(!ready.ready)throw new Error('Desktop did not become ready within 6 minutes. Try again.');
+  msg.textContent='Desktop is ready. Connecting…';detail.textContent='Loading the XFCE desktop.';
   viewer.src='/vnc.html?autoconnect=true&resize=scale';
   document.getElementById('stage').style.display='block';document.getElementById('status').style.display='none';viewer.style.display='block';
  }catch(e){msg.textContent=e.message;detail.textContent='Check the Codespace setup, then retry.';btn.disabled=false;btn.textContent='Try again';}
@@ -33,20 +41,17 @@ async function github(env, path, init = {}) {
   return body ? JSON.parse(body) : {};
 }
 
-async function startCodespace(env) {
+async function getCodespace(env) {
   if (!env.GITHUB_TOKEN || !env.CODESPACE_NAME) throw new Error("Worker secret GITHUB_TOKEN or variable CODESPACE_NAME is missing.");
-  const name = encodeURIComponent(env.CODESPACE_NAME);
-  let info = await github(env, `/user/codespaces/${name}`);
+  return github(env, `/user/codespaces/${encodeURIComponent(env.CODESPACE_NAME)}`);
+}
+
+async function startCodespace(env) {
+  const info = await getCodespace(env);
   if (info.state !== "Available") {
-    await github(env, `/user/codespaces/${name}/start`, { method: "POST", body: "{}" });
+    await github(env, `/user/codespaces/${encodeURIComponent(env.CODESPACE_NAME)}/start`, { method: "POST", body: "{}" });
   }
-  const deadline = Date.now() + 240000;
-  while (Date.now() < deadline) {
-    info = await github(env, `/user/codespaces/${name}`);
-    if (info.state === "Available") return info;
-    await new Promise(resolve => setTimeout(resolve, 5000));
-  }
-  throw new Error("Codespace did not reach Available state within 4 minutes. Try again.");
+  return info;
 }
 
 export default {
@@ -55,9 +60,20 @@ export default {
     if (url.pathname === "/api/start" && request.method === "POST") {
       try {
         const info = await startCodespace(env);
-        return Response.json({ state: info.state, message: "Codespace is running." }, { headers: { "Cache-Control": "no-store" } });
+        return Response.json({ state: info.state, message: info.state === "Available" ? "Codespace is already running." : "Starting Codespace." }, { status: info.state === "Available" ? 200 : 202, headers: { "Cache-Control": "no-store" } });
       } catch (error) {
         return Response.json({ error: error.message || "Could not start Codespace." }, { status: 502, headers: { "Cache-Control": "no-store" } });
+      }
+    }
+    if (url.pathname === "/api/status" && request.method === "GET") {
+      try {
+        const info = await getCodespace(env);
+        if (info.state !== "Available") return Response.json({ state: info.state, ready: false }, { headers: { "Cache-Control": "no-store" } });
+        const origin = new URL(env.DESKTOP_ORIGIN);
+        const probe = await fetch(origin.toString(), { method: "GET", redirect: "manual" });
+        return Response.json({ state: info.state, ready: probe.status >= 200 && probe.status < 500 }, { headers: { "Cache-Control": "no-store" } });
+      } catch (error) {
+        return Response.json({ ready: false, error: error.message || "Still starting." }, { headers: { "Cache-Control": "no-store" } });
       }
     }
     if (url.pathname === "/" || url.pathname === "/index.html") {
