@@ -5,4 +5,4 @@ workers_dev = true
 
 [vars]
 CODESPACE_NAME = "humble-parakeet-69qqgx7q7q5gf4g7j"
-DESKTOP_ORIGIN = "https://SET-YOUR-CLOUDFLARE-TUNNEL-HOSTNAME-HERE"
+DESKTOP_ORIGIN = "https://humble-parakeet-69qqgx7q7q5gf4g7j-6080.app.github.dev"
