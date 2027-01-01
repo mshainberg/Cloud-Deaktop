@@ -5,19 +5,19 @@ USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
     xfce4 xfce4-terminal thunar xfce4-goodies \
     xvfb x11vnc novnc websockify supervisor \
-    vlc libreoffice firefox \
+    vlc libreoffice \
     dbus-x11 x11-xserver-utils fonts-liberation fonts-dejavu-core \
     ca-certificates curl wget sudo nodejs npm \
-    && printf '%s\\n' '<!doctype html>' '<html><head><meta charset="utf-8"><title>Matthew Linux Cloud</title></head><body><script>location.replace("/vnc.html?autoconnect=true&resize=remote");</script></body></html>' > /usr/share/novnc/index.html \
+    && printf '%s\\n' '<!doctype html>' '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matthew Linux Cloud</title></head><body style="margin:0;background:#000"><script>location.replace("/vnc.html?autoconnect=true&resize=scale");</script></body></html>' > /usr/share/novnc/index.html \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install the actual Chromium browser binary rather than Ubuntu's Snap wrapper.
+# Install a real Chromium binary (not Ubuntu's Snap wrapper).
 RUN npm install -g playwright@1.55.1 && \
     mkdir -p /opt/ms-playwright && \
     PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright playwright install --with-deps chromium && \
     CHROME_BIN="$(find /opt/ms-playwright -type f -name chrome -perm -111 | head -n 1)" && \
     test -n "$CHROME_BIN" && ln -s "$CHROME_BIN" /usr/local/bin/chromium && \
-    printf '[Desktop Entry]\\nName=Chromium\\nExec=/usr/local/bin/chromium %%U\\nIcon=web-browser\\nType=Application\\nCategories=Network;WebBrowser;\\n' > /usr/share/applications/chromium.desktop && \
+    printf '[Desktop Entry]\\nName=Chromium\\nComment=Web browser\\nExec=/usr/local/bin/chromium --no-sandbox --disable-dev-shm-usage --start-maximized %U\\nIcon=web-browser\\nType=Application\\nCategories=Network;WebBrowser;\\nStartupNotify=true\\n' > /usr/share/applications/chromium.desktop && \
     chown -R vscode:vscode /opt/ms-playwright
 
 COPY assets/matthew-cloud-desktop.png /usr/share/backgrounds/matthew-cloud-desktop.png
