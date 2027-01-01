@@ -30,6 +30,7 @@ async function github(env, path, init = {}) {
     ...init,
     headers: {
       "Accept": "application/vnd.github+json",
+      "User-Agent": "Matthew-Cloud-Desktop-Worker",
       "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json",
