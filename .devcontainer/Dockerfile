@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     vlc libreoffice firefox \
     dbus-x11 x11-xserver-utils fonts-liberation fonts-dejavu-core \
     ca-certificates curl wget sudo nodejs npm \
-    && ln -sf /usr/share/novnc/vnc.html /usr/share/novnc/index.html \
+    && printf '%s\\n' '<!doctype html>' '<html><head><meta charset="utf-8"><title>Matthew Linux Cloud</title></head><body><script>location.replace("/vnc.html?autoconnect=true&resize=remote");</script></body></html>' > /usr/share/novnc/index.html \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install the actual Chromium browser binary rather than Ubuntu's Snap wrapper.
