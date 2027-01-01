@@ -17,7 +17,9 @@ RUN npm install -g playwright@1.55.1 && \
     PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright playwright install --with-deps chromium && \
     CHROME_BIN="$(find /opt/ms-playwright -type f -name chrome -perm -111 | head -n 1)" && \
     test -n "$CHROME_BIN" && ln -s "$CHROME_BIN" /usr/local/bin/chromium && \
-    printf '[Desktop Entry]\\nName=Chromium\\nComment=Web browser\\nExec=/usr/local/bin/chromium --no-sandbox --disable-dev-shm-usage --start-maximized %U\\nIcon=web-browser\\nType=Application\\nCategories=Network;WebBrowser;\\nStartupNotify=true\\n' > /usr/share/applications/chromium.desktop && \
+    printf '[Desktop Entry]\\nName=Chromium\\nComment=Web browser\\nExec=/usr/local/bin/chromium --no-sandbox --disable-dev-shm-usage --start-maximized %%U\\nIcon=web-browser\\nType=Application\\nCategories=Network;WebBrowser;\\nStartupNotify=true\\n' > /usr/share/applications/chromium.desktop && \
+    update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/chromium 200 && \
+    update-alternatives --set x-www-browser /usr/local/bin/chromium && \
     chown -R vscode:vscode /opt/ms-playwright
 
 COPY assets/matthew-cloud-desktop.png /usr/share/backgrounds/matthew-cloud-desktop.png
