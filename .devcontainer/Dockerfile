@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     vlc libreoffice \
     dbus-x11 x11-xserver-utils fonts-liberation fonts-dejavu-core \
     ca-certificates curl wget sudo nodejs npm xdg-utils desktop-file-utils \
-    && printf '%s\\n' '<!doctype html>' '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matthew Linux Cloud</title></head><body style="margin:0;background:#000"><script>location.replace("/vnc.html?autoconnect=true&resize=scale");</script></body></html>' > /usr/share/novnc/index.html \
+    && printf '%s\n' '<!doctype html>' '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matthew Linux Cloud</title></head><body style="margin:0;background:#000"><script>location.replace("/vnc.html?autoconnect=true&resize=scale");</script></body></html>' > /usr/share/novnc/index.html \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -20,12 +20,12 @@ RUN npm install -g playwright@1.55.1 && \
     CHROME_BIN="$(find /opt/ms-playwright -type f -name chrome -perm -111 | head -n 1)" && \
     test -n "$CHROME_BIN" && \
     ln -s "$CHROME_BIN" /usr/local/bin/chromium-bin && \
-    printf '%s\\n' '#!/usr/bin/env bash' 'set -e' 'export HOME="${HOME:-/tmp/matthew-session}"' 'export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/matthew-runtime}"' 'mkdir -p "$HOME/.cache/chromium" "$XDG_RUNTIME_DIR"' 'exec /usr/local/bin/chromium-bin --no-sandbox --disable-dev-shm-usage --disable-gpu --no-first-run --no-default-browser-check --user-data-dir="$HOME/.cache/chromium" "$@"' > /usr/local/bin/matthew-chromium && \
+    printf '%s\n' '#!/usr/bin/env bash' 'set -e' 'export HOME="${HOME:-/tmp/matthew-session}"' 'export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/matthew-runtime}"' 'mkdir -p "$HOME/.cache/chromium" "$XDG_RUNTIME_DIR"' 'exec /usr/local/bin/chromium-bin --no-sandbox --disable-dev-shm-usage --disable-gpu --no-first-run --no-default-browser-check --user-data-dir="$HOME/.cache/chromium" "$@"' > /usr/local/bin/matthew-chromium && \
     chmod 755 /usr/local/bin/matthew-chromium && \
-    printf '[Desktop Entry]\\nName=Chromium Web Browser\\nComment=Browse the web\\nExec=/usr/local/bin/matthew-chromium %%U\\nIcon=web-browser\\nTerminal=false\\nType=Application\\nCategories=Network;WebBrowser;\\nStartupNotify=true\\n' > /usr/share/applications/matthew-chromium.desktop && \
-    printf '[Desktop Entry]\\nVersion=1.0\\nName=Chromium\\nIcon=web-browser\\nExec=/usr/local/bin/matthew-chromium %%u\\nStartupNotify=true\\nTerminal=false\\nType=Application\\nX-XFCE-Category=WebBrowser\\nX-XFCE-Commands=/usr/local/bin/matthew-chromium\\nX-XFCE-CommandsWithParameter=/usr/local/bin/matthew-chromium \\\"%%s\\\"\\n' > /usr/share/xfce4/helpers/chromium.desktop && \
-    printf 'WebBrowser=chromium\\n' > /etc/xdg/xfce4/helpers.rc && \
-    printf '[Desktop Entry]\\nName=Matthew Linux Cloud Apps\\nComment=Browse installed applications\\nExec=xfce4-appfinder\\nIcon=applications-other\\nTerminal=false\\nType=Application\\nCategories=System;Utility;\\n' > /usr/share/applications/matthew-applications.desktop && \
+    printf '[Desktop Entry]\nName=Chromium Web Browser\nComment=Browse the web\nExec=/usr/local/bin/matthew-chromium %%U\nIcon=web-browser\nTerminal=false\nType=Application\nCategories=Network;WebBrowser;\nStartupNotify=true\n' > /usr/share/applications/matthew-chromium.desktop && \
+    printf '[Desktop Entry]\nVersion=1.0\nName=Chromium\nIcon=web-browser\nExec=/usr/local/bin/matthew-chromium %%u\nStartupNotify=true\nTerminal=false\nType=Application\nX-XFCE-Category=WebBrowser\nX-XFCE-Commands=/usr/local/bin/matthew-chromium\nX-XFCE-CommandsWithParameter=/usr/local/bin/matthew-chromium \\"%%s\\"\n' > /usr/share/xfce4/helpers/chromium.desktop && \
+    printf 'WebBrowser=chromium\n' > /etc/xdg/xfce4/helpers.rc && \
+    printf '[Desktop Entry]\nName=Matthew Linux Cloud Apps\nComment=Browse installed applications\nExec=xfce4-appfinder\nIcon=applications-other\nTerminal=false\nType=Application\nCategories=System;Utility;\n' > /usr/share/applications/matthew-applications.desktop && \
     update-desktop-database /usr/share/applications && \
     update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/matthew-chromium 200 && \
     update-alternatives --set x-www-browser /usr/local/bin/matthew-chromium && \
