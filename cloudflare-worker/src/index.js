@@ -88,7 +88,7 @@ export default {
       try {
         const info = await getCodespace(env);
         if (info.state !== "Available") return Response.json({ state: info.state, ready: false }, { headers: { "Cache-Control": "no-store" } });
-        const origin = new URL(env.DESKTOP_ORIGIN);
+        const origin = new URL("/vnc.html", env.DESKTOP_ORIGIN);
         const probe = await fetch(origin.toString(), { method: "GET", redirect: "manual" });
         return Response.json({ state: info.state, ready: probe.ok, portStatus: probe.status }, { headers: { "Cache-Control": "no-store" } });
       } catch (error) {
