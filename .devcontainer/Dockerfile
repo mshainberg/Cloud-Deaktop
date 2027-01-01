@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     vlc libreoffice firefox \
     dbus-x11 x11-xserver-utils fonts-liberation fonts-dejavu-core \
     ca-certificates curl wget sudo nodejs npm \
+    && ln -sf /usr/share/novnc/vnc.html /usr/share/novnc/index.html \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install the actual Chromium browser binary rather than Ubuntu's Snap wrapper.
