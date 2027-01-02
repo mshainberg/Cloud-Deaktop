@@ -61,7 +61,7 @@ StartupNotify=true
 EOF
         chmod +x "$DESKTOP_DIR/$file.desktop"
     }
-    make_shortcut chromium "Chromium Web Browser" "/usr/local/bin/matthew-chromium %U" web-browser
+    make_shortcut chromium "Chromium" "/usr/local/bin/matthew-chromium %U" chromium-logo
     make_shortcut terminal "Terminal" "xfce4-terminal" utilities-terminal
     make_shortcut file-manager "File Manager" "thunar" system-file-manager
     make_shortcut vlc "VLC Media Player" "vlc" vlc
@@ -78,10 +78,10 @@ EOF
     printf 'WebBrowser=chromium\\n' > "$HOME/.config/xfce4/helpers.rc"
     update-desktop-database /usr/share/applications 2>/dev/null || true
 
-    # Show Home and File System alongside the application shortcuts.
+    # Keep the desktop focused on application launchers only; hide Home, File System, and Trash.
     xfconf-query -c xfce4-desktop -p /desktop-icons/style --create -t int -s 2 2>/dev/null || true
-    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-home --create -t bool -s true 2>/dev/null || true
-    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-filesystem --create -t bool -s true 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-home --create -t bool -s false 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-filesystem --create -t bool -s false 2>/dev/null || true
     xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-trash --create -t bool -s false 2>/dev/null || true
 
     xfdesktop --reload 2>/dev/null || true
