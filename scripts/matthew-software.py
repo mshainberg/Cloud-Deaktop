@@ -6,7 +6,7 @@ BLUE="#0000ff"
 def run(args):
     return subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 def installed(name):
-    p=run(["dpkg-query","-W","-f=${Status}","--",name])
+    p=run(["dpkg-query","-W","-f=${Status}",name])
     return p.returncode == 0 and "install ok installed" in p.stdout
 
 class Software(tk.Tk):
@@ -81,6 +81,6 @@ class Software(tk.Tk):
         if not messagebox.askyesno("Install application",f"Install {pkg} and its required dependencies using Ubuntu APT?"):
             return
         script="/opt/matthew/scripts/install-apt-app.sh"
-        subprocess.Popen(["xfce4-terminal","--hold","--command",f"bash -lc 'sudo {script} {pkg}'"])
+        subprocess.Popen(["xfce4-terminal","--hold","--command",f"bash -lc '{script} {pkg}'"])
         self.status.config(text="Installer opened in a terminal. Follow its progress there.")
 Software().mainloop()
