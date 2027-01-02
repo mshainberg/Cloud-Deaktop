@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Matthew Flatpak Installer
+Comment=Install applications from Flathub
+Exec=/usr/local/bin/matthew-flatpak-handler %u
+Icon=system-software-install
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/flatpak+https;
