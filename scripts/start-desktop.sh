@@ -61,7 +61,7 @@ StartupNotify=true
 EOF
         chmod +x "$DESKTOP_DIR/$file.desktop"
     }
-    make_shortcut chromium "Chromium" "/usr/local/bin/matthew-chromium %U" chromium-logo
+    make_shortcut chromium "Chromium" "/usr/local/bin/matthew-chromium %U" /usr/share/icons/hicolor/scalable/apps/chromium-logo.svg
     make_shortcut terminal "Terminal" "xfce4-terminal" utilities-terminal
     make_shortcut file-manager "File Manager" "thunar" system-file-manager
     make_shortcut vlc "VLC Media Player" "vlc" vlc
@@ -69,7 +69,7 @@ EOF
     make_shortcut calc "LibreOffice Calc" "libreoffice --calc" libreoffice-calc
     make_shortcut impress "LibreOffice Impress" "libreoffice --impress" libreoffice-impress
     make_shortcut apps "Applications" "xfce4-appfinder" applications-other
-    make_shortcut software "Software" "gnome-software" org.gnome.Software
+    make_shortcut software "Software" "/usr/local/bin/matthew-software" system-software-install
 
     # Make launchers visible in the XFCE Applications menu as well as on the desktop.
     xdg-mime default matthew-chromium.desktop text/html
