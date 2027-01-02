@@ -70,6 +70,20 @@ EOF
     make_shortcut impress "LibreOffice Impress" "libreoffice --impress" libreoffice-impress
     make_shortcut apps "Applications" "xfce4-appfinder" applications-other
     make_shortcut software "Software" "/usr/local/bin/matthew-software" system-software-install
+    mkdir -p "$HOME/.local/share/applications"
+    cat > "$HOME/.local/share/applications/matthew-software.desktop" <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Software
+Comment=Browse and install apps from Flathub
+Exec=/usr/local/bin/matthew-software
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true
+EOF
+    chmod +x "$HOME/.local/share/applications/matthew-software.desktop"
 
     # Make launchers visible in the XFCE Applications menu as well as on the desktop.
     xdg-mime default matthew-chromium.desktop text/html
@@ -78,6 +92,7 @@ EOF
     mkdir -p "$HOME/.config/xfce4"
     printf 'WebBrowser=chromium\\n' > "$HOME/.config/xfce4/helpers.rc"
     update-desktop-database /usr/share/applications 2>/dev/null || true
+    update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 
     # Keep the desktop focused on application launchers only; hide Home, File System, and Trash.
     xfconf-query -c xfce4-desktop -p /desktop-icons/style --create -t int -s 2 2>/dev/null || true
