@@ -14,7 +14,7 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "bash -lc 'mkdir -p /tmp/matthew-session && chmod 700 /tmp/matthew-session && if [ ! -f /tmp/matthew-supervisord.pid ] || ! kill -0 \"$(cat /tmp/matthew-supervisord.pid)\" 2>/dev/null; then rm -f /tmp/matthew-supervisord.pid; nohup /usr/bin/supervisord -c /etc/supervisor/conf.d/matthew.conf >/tmp/matthew-supervisord-launch.log 2>&1 </dev/null & fi; ( for i in $(seq 1 90); do if curl -fsS http://127.0.0.1:6080/vnc.html >/dev/null; then GH_TOKEN=\"$GITHUB_TOKEN\" gh codespace ports visibility 6080:public -c \"$CODESPACE_NAME\" && echo \"Port 6080 set to public.\" || echo \"Could not set port 6080 public.\"; exit; fi; sleep 2; done; echo \"noVNC did not become ready; public-port command skipped.\" ) >>/tmp/matthew-public-port.log 2>&1 </dev/null &'",
+  "postStartCommand": "bash -lc 'nohup /opt/matthew/scripts/post-start.sh >/dev/null 2>&1 </dev/null &'",
   "remoteUser": "vscode",
   "containerEnv": {
     "DISPLAY": ":1"
