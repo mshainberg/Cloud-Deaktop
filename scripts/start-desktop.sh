@@ -89,6 +89,7 @@ EOF
     xdg-mime default matthew-chromium.desktop text/html
     xdg-mime default matthew-chromium.desktop x-scheme-handler/http
     xdg-mime default matthew-chromium.desktop x-scheme-handler/https
+    xdg-mime default flatpak-https-handler.desktop x-scheme-handler/flatpak+https
     mkdir -p "$HOME/.config/xfce4"
     printf 'WebBrowser=chromium\\n' > "$HOME/.config/xfce4/helpers.rc"
     update-desktop-database /usr/share/applications 2>/dev/null || true
