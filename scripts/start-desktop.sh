@@ -76,7 +76,7 @@ EOF
 Version=1.0
 Type=Application
 Name=Software
-Comment=Browse and install apps from Flathub
+Comment=Search and install applications from Ubuntu APT
 Exec=/usr/local/bin/matthew-software
 Icon=system-software-install
 Terminal=false
@@ -89,7 +89,6 @@ EOF
     xdg-mime default matthew-chromium.desktop text/html
     xdg-mime default matthew-chromium.desktop x-scheme-handler/http
     xdg-mime default matthew-chromium.desktop x-scheme-handler/https
-    xdg-mime default flatpak-https-handler.desktop x-scheme-handler/flatpak+https
     mkdir -p "$HOME/.config/xfce4"
     printf 'WebBrowser=chromium\\n' > "$HOME/.config/xfce4/helpers.rc"
     update-desktop-database /usr/share/applications 2>/dev/null || true
