@@ -2,15 +2,12 @@
 set -euo pipefail
 
 URL="${1:-}"
-case "$URL" in
-  flatpak+https://dl.flathub.org/repo/appstream/*.flatpakref)
-    URL="${URL#flatpak+}"
-    ;;
-  *)
-    zenity --error --title="Matthew Linux Cloud" --text="This is not a supported Flathub install link." 2>/dev/null || true
-    exit 2
-    ;;
-esac
+if [[ "$URL" =~ ^flatpak\+https://dl\.flathub\.org/repo/appstream/[A-Za-z0-9._-]+\.flatpakref$ ]]; then
+  URL="${URL#flatpak+}"
+else
+  zenity --error --title="Matthew Linux Cloud" --text="This is not a supported Flathub install link." 2>/dev/null || true
+  exit 2
+fi
 
 # Use a visible terminal so Flatpak can show the app details and ask for
 # confirmation before installing. Never silently approve an installation.
