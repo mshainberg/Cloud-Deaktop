@@ -62,8 +62,8 @@ EOF
         chmod +x "$DESKTOP_DIR/$file.desktop"
     }
     make_shortcut chromium "Chromium" "/usr/local/bin/matthew-chromium %U" /usr/share/icons/hicolor/scalable/apps/chromium-logo.svg
-    make_shortcut terminal "Terminal" "xfce4-terminal" utilities-terminal
-    make_shortcut file-manager "File Manager" "thunar" system-file-manager
+    make_shortcut terminal "Terminal" "xfce4-terminal" /usr/share/icons/hicolor/scalable/apps/terminal-white.svg
+    make_shortcut file-manager "File Manager" "thunar" /usr/share/icons/hicolor/scalable/apps/file-manager-white.svg
     make_shortcut vlc "VLC Media Player" "vlc" vlc
     make_shortcut writer "LibreOffice Writer" "libreoffice --writer" libreoffice-writer
     make_shortcut calc "LibreOffice Calc" "libreoffice --calc" libreoffice-calc
