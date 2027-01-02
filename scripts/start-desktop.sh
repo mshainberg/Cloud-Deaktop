@@ -69,6 +69,7 @@ EOF
     make_shortcut calc "LibreOffice Calc" "libreoffice --calc" libreoffice-calc
     make_shortcut impress "LibreOffice Impress" "libreoffice --impress" libreoffice-impress
     make_shortcut apps "Applications" "xfce4-appfinder" applications-other
+    make_shortcut software "Software" "gnome-software" org.gnome.Software
 
     # Make launchers visible in the XFCE Applications menu as well as on the desktop.
     xdg-mime default matthew-chromium.desktop text/html
