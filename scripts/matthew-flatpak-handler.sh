@@ -17,7 +17,7 @@ echo
 
 # Ensure the Flathub remote exists in the same per-user installation used
 # for app installs. The desktop session is intentionally session-local.
-if ! flatpak remote-list --user | awk '$1 == "flathub" { found=1 } END { exit !found }'; then
+if ! flatpak remotes --user | awk '$1 == "flathub" { found=1 } END { exit !found }'; then
   echo "Adding Flathub to this user's Flatpak installation..."
   if ! flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo; then
     echo "ERROR: Could not add the Flathub user remote."
