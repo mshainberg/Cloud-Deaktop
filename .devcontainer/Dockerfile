@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     vlc libreoffice \
     dbus-x11 x11-xserver-utils fonts-liberation fonts-dejavu-core \
     ca-certificates curl wget sudo nodejs npm gh xdg-utils xdg-desktop-portal xdg-desktop-portal-gtk desktop-file-utils \
-    python3-tk librsvg2-common \
+    python3-tk libgtk-3-bin librsvg2-common \
     && printf '%s\n' '<!doctype html>' '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matthew Linux Cloud</title></head><body style="margin:0;background:#000"><script>location.replace("/vnc.html?autoconnect=true&resize=scale");</script></body></html>' > /usr/share/novnc/index.html \
     && apt-get clean
 
