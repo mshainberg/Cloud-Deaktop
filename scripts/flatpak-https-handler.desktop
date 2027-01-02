@@ -5,6 +5,6 @@ Name=Matthew Flatpak Installer
 Comment=Install applications from Flathub
 Exec=/usr/local/bin/matthew-flatpak-handler %u
 Icon=system-software-install
-Terminal=false
+Terminal=true
 NoDisplay=true
 MimeType=x-scheme-handler/flatpak+https;
