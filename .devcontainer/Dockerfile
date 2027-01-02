@@ -46,9 +46,12 @@ COPY .devcontainer/supervisord.conf /etc/supervisor/conf.d/matthew.conf
 
 RUN test -x /usr/bin/xdg-open && \
     ln -sf /opt/matthew/scripts/matthew-software.sh /usr/local/bin/matthew-software && \
+    ln -sf /opt/matthew/scripts/matthew-flatpak-handler.sh /usr/local/bin/matthew-flatpak-handler && \
+    install -m 0644 /opt/matthew/scripts/flatpak-https-handler.desktop /usr/share/applications/flatpak-https-handler.desktop && \
+    chmod +x /opt/matthew/scripts/*.sh && \
     gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true; \
     update-desktop-database /usr/share/applications 2>/dev/null || true; \
-    chmod +x /opt/matthew/scripts/*.sh && chown -R vscode:vscode /opt/matthew
+    chown -R vscode:vscode /opt/matthew
 
 USER vscode
 ENV DISPLAY=:1
