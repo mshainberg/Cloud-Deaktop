@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb x11vnc novnc websockify supervisor \
     vlc libreoffice \
     dbus-x11 x11-xserver-utils fonts-liberation fonts-dejavu-core \
-    ca-certificates curl wget sudo nodejs npm gh xdg-utils desktop-file-utils \
+    ca-certificates curl wget sudo nodejs npm gh xdg-utils xdg-desktop-portal xdg-desktop-portal-gtk desktop-file-utils \
     flatpak gnome-software gnome-software-plugin-flatpak librsvg2-common \
     && printf '%s\n' '<!doctype html>' '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matthew Linux Cloud</title></head><body style="margin:0;background:#000"><script>location.replace("/vnc.html?autoconnect=true&resize=scale");</script></body></html>' > /usr/share/novnc/index.html \
     && apt-get clean \
@@ -39,10 +39,13 @@ RUN npm install -g playwright@1.55.1 && \
 
 COPY assets/matthew-cloud-desktop.png /usr/share/backgrounds/matthew-cloud-desktop.png
 COPY assets/chromium-logo.svg /usr/share/icons/hicolor/scalable/apps/chromium-logo.svg
+COPY assets/terminal-white.svg /usr/share/icons/hicolor/scalable/apps/terminal-white.svg
+COPY assets/file-manager-white.svg /usr/share/icons/hicolor/scalable/apps/file-manager-white.svg
 COPY scripts/ /opt/matthew/scripts/
 COPY .devcontainer/supervisord.conf /etc/supervisor/conf.d/matthew.conf
 
-RUN ln -sf /opt/matthew/scripts/matthew-software.sh /usr/local/bin/matthew-software && \
+RUN test -x /usr/bin/xdg-open && \
+    ln -sf /opt/matthew/scripts/matthew-software.sh /usr/local/bin/matthew-software && \
     gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true; \
     update-desktop-database /usr/share/applications 2>/dev/null || true; \
     chmod +x /opt/matthew/scripts/*.sh && chown -R vscode:vscode /opt/matthew
